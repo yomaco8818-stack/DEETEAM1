@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DEETEAM</title>
+<meta name="claude:search" content="موقع لفريق تطوير باسم DEETEAM لعرض وبيع المشاريع البرمجية. تصميم للموبايل بشريط علوي عائم وتنقل سفلي، وصفحات للرئيسية والمشاريع واتصل بنا، وفلاتر وبطاقات مشاريع بصور. خلفية سوداء ولمسات بنفسجية. نمط معرض أعمال Portfolio.">
+<style>
+  :root { color-scheme:dark; --bg:#050309; --card:#100a1c; --p:#8b5cf6; --p2:#a78bfa; --text:#f3f0ff; --muted:#9a93b3; --line:#2a1f45; --ease:cubic-bezier(.22,1,.36,1);
+    box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  html { scroll-padding-top:env(safe-area-inset-top,0px); }
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:Tahoma,Arial,sans-serif; min-height:100vh; overflow-x:hidden; padding-bottom:110px; }
+  body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); background:var(--bg); z-index:30; }
+  .blob { position:fixed; border-radius:50%; filter:blur(90px); opacity:.33; z-index:-1; animation:float 14s ease-in-out infinite; }
+  .b1 { width:380px; height:380px; background:#6d28d9; top:-120px; right:-100px; }
+  .b2 { width:330px; height:330px; background:#9333ea; bottom:-90px; left:-80px; animation-delay:-6s; }
+  @keyframes float { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-50px) scale(1.15)} }
+  @keyframes fadeUp { from{opacity:0; transform:translateY(28px)} to{opacity:1; transform:none} }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  @keyframes shine { to { background-position:300% center; } }
+  @keyframes blink { 50%{opacity:0} }
+  .top { position:sticky; top:env(safe-area-inset-top,0px); z-index:25; display:flex; justify-content:center; padding:12px 16px 4px; }
+  .pill { display:flex; align-items:center; gap:10px; background:#100a1ccc; backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:40px; padding:10px 22px; box-shadow:0 8px 30px #0008; }
+  .pill b { letter-spacing:1px; user-select:none; -webkit-tap-highlight-color:transparent; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--p); box-shadow:0 0 12px var(--p); }
+  .page { display:none; max-width:1100px; margin:auto; padding:18px 16px; }
+  .page.show { display:block; animation:fadeUp .6s var(--ease) both; }
+  .hero { text-align:center; padding-top:30px; }
+  .hi { color:var(--muted); font-size:1.3rem; }
+  .big { font-size:clamp(2.4rem,11vw,4.2rem); margin:8px 0; background:linear-gradient(90deg,#c4b5fd,#8b5cf6,#e9d5ff,#8b5cf6); background-size:300% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 6s linear infinite; }
+  .sub { color:var(--muted); min-height:1.6em; }
+  .cur { display:inline-block; width:2px; height:1em; background:var(--p2); margin-right:3px; vertical-align:middle; animation:blink 1s steps(2) infinite; }
+  .avatar { width:190px; height:190px; border-radius:50%; margin:34px auto 0; display:flex; align-items:center; justify-content:center; font-size:5rem; background:radial-gradient(circle,#2a1650,#100a1c); border:2px solid var(--p); box-shadow:0 0 50px #8b5cf655; animation:bob 4s ease-in-out infinite; }
+  button, .btn { background:var(--p); color:#fff; border:none; padding:12px 26px; border-radius:30px; cursor:pointer; font-size:1rem; font-family:inherit; text-decoration:none; display:inline-block; transition:.25s var(--ease); }
+  button:hover, .btn:hover { background:var(--p2); transform:translateY(-2px); box-shadow:0 8px 20px #8b5cf655; }
+  button:active { transform:scale(.95); }
+  .ghost { background:transparent; border:1px solid var(--p); }
+  .cta { margin-top:22px; width:min(420px,100%); padding:15px; }
+  h2 { color:var(--p2); text-align:center; margin:14px 0; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:14px 0 20px; }
+  .chip { background:#0c0716; border:1px solid var(--line); padding:8px 18px; }
+  .chip.on { background:var(--p); border-color:var(--p); }
+  #adm { display:none; gap:10px; justify-content:center; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; }
+  .card { background:linear-gradient(145deg,var(--card),#0a0612); border:1px solid var(--line); border-radius:20px; overflow:hidden; opacity:0; animation:fadeUp .7s var(--ease) forwards; transition:transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+  .card:hover { transform:translateY(-6px); border-color:var(--p); box-shadow:0 15px 40px #8b5cf633; }
+  .card.out { animation:out .4s var(--ease) forwards; }
+  @keyframes out { to { opacity:0; transform:scale(.8) rotate(-4deg); } }
+  .im { aspect-ratio:16/10; background:linear-gradient(135deg,#3b1d7a,#14082b); display:flex; align-items:center; justify-content:center; font-size:3rem; color:var(--p2); overflow:hidden; }
+  .im img { width:100%; height:100%; object-fit:cover; }
+  .bd { padding:16px; }
+  .bd h3 { color:var(--p2); margin-bottom:6px; }
+  .bd p { color:var(--muted); line-height:1.7; font-size:.95rem; }
+  .tags { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0; }
+  .tags i { font-style:normal; font-size:.78rem; background:#8b5cf622; border:1px solid var(--line); padding:3px 10px; border-radius:20px; }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; }
+  .acts .btn, .acts button { padding:8px 16px; font-size:.9rem; }
+  .wa { background:#25d366 !important; }
+  .lk { background:#8b5cf633 !important; }
+  .del { background:#7f1d1d !important; }
+  .empty { grid-column:1/-1; text-align:center; color:var(--muted); padding:60px 20px; }
+  .box { max-width:420px; margin:30px auto; background:linear-gradient(145deg,var(--card),#0a0612); border:1px solid var(--line); border-radius:24px; padding:30px 20px; text-align:center; }
+  .box .avatar { width:110px; height:110px; font-size:3rem; margin:0 auto 14px; }
+  .box p { color:var(--muted); margin:6px 0 18px; }
+  .num { direction:ltr; color:var(--p2); margin-bottom:16px; letter-spacing:1px; }
+  .nav { position:fixed; bottom:0; left:0; right:0; z-index:25; display:flex; justify-content:center; padding:0 14px calc(14px + env(safe-area-inset-bottom,0px)); }
+  .nav div { display:flex; gap:4px; background:#100a1ccc; backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:40px; padding:6px; box-shadow:0 8px 30px #000a; width:min(460px,100%); }
+  .nav button { flex:1; background:transparent; padding:12px 6px; color:var(--muted); font-size:.95rem; }
+  .nav button.on { background:var(--p); color:#fff; box-shadow:0 0 20px #8b5cf666; }
+  .overlay { position:fixed; inset:0; background:#000a; backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:.35s var(--ease); z-index:40; padding:20px; }
+  .overlay.show { opacity:1; pointer-events:auto; }
+  .modal { background:var(--card); border:1px solid var(--p); border-radius:20px; padding:22px; width:min(440px,100%); max-height:90vh; overflow-y:auto; transform:translateY(40px) scale(.92); transition:.45s var(--ease); box-shadow:0 0 60px #8b5cf644; }
+  .overlay.show .modal { transform:none; }
+  .modal h3 { color:var(--p2); margin-bottom:14px; }
+  .modal input:not([type=checkbox]), .modal textarea { width:100%; margin-bottom:12px; padding:12px; background:var(--bg); color:#fff; border:1px solid var(--line); border-radius:10px; font-family:inherit; font-size:1rem; }
+  .modal input:focus, .modal textarea:focus { outline:none; border-color:var(--p); }
+  #prev { display:none; width:100%; border-radius:10px; margin-bottom:12px; }
+  .row { display:flex; gap:10px; }
+  #toast { position:fixed; bottom:calc(100px + env(safe-area-inset-bottom,0px)); left:50%; transform:translate(-50%,160px); background:var(--p); padding:12px 26px; border-radius:30px; transition:.5s var(--ease); z-index:50; }
+  #toast.show { transform:translate(-50%,0); }
+  @media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important; transition-duration:.01ms!important;} }
+  #home .avatar{ user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  .dc { background:#5865f2 !important; }
+  .soon { opacity:.6; cursor:not-allowed; pointer-events:none; }
+  .avatar .mk { display:block; pointer-events:none; filter:drop-shadow(0 0 14px #8b5cf688); }
+  .logo { display:block; direction:ltr; overflow:visible; }
+  .pill .logo { width:105px; height:26px; }
+  .big .logo { width:min(320px,84vw); height:auto; margin:0 auto; filter:drop-shadow(0 0 18px #8b5cf655); }
+  #qn { color:var(--muted); font-size:.85rem; margin-bottom:8px; }
+  #qo { display:grid; gap:10px; }
+  .opt { width:100%; text-align:right; background:#0c0716; border:1px solid var(--line); border-radius:14px; }
+  .opt:hover { background:#1a0f30; border-color:var(--p); }
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<linearGradient id="lgB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<g id="dm" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M27 56 39 28" stroke="url(#lgB)" stroke-width="5"/><path d="M45 30 57 42 45 54" stroke="url(#lgA)" stroke-width="5"/></g>
+<g id="dl" direction="ltr" font-family="Tahoma,Arial,sans-serif">
+<circle cx="42" cy="42" r="35" fill="#14082b" stroke="url(#lgB)" stroke-width="3"/>
+<path d="M27 56 39 28" fill="none" stroke="url(#lgB)" stroke-width="5" stroke-linecap="round"/>
+<path d="M45 30 57 42 45 54" fill="none" stroke="url(#lgA)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="57" font-size="44" font-weight="700" letter-spacing="3" textLength="236" lengthAdjust="spacing"><tspan fill="url(#lgA)">DEE</tspan><tspan fill="url(#lgB)">TEAM</tspan></text>
+<rect x="94" y="68" width="232" height="3" rx="1.5" fill="url(#lgB)" opacity=".55"/>
+</g></defs></svg>
+<div class="top"><div class="pill"><svg class="logo" viewBox="0 0 340 84" role="img" aria-label="DEETEAM"><use href="#dl"/></svg></div></div>
+
+<section class="page show" id="home">
+  <div class="hero">
+    <p class="hi">أهلاً بكم، نحن</p>
+    <h1 class="big" aria-label="DEETEAM"><svg class="logo" viewBox="0 0 340 84" aria-hidden="true"><use href="#dl"/></svg></h1>
+    <p class="sub"><span id="typed"></span><span class="cur"></span></p>
+    <div class="avatar"><svg class="mk" viewBox="16 16 52 52" width="104" height="104" aria-label="DEETEAM" role="img"><use href="#dm"/></svg></div>
+    <button class="cta" onclick="go('projects')">استعرض مشاريعي</button>
+  </div>
+</section>
+
+<section class="page" id="projects">
+  <h2>المشاريع</h2>
+  <div id="adm"><button onclick="openModal('addM')">إضافة مشروع +</button><button class="ghost" onclick="logout()">خروج</button></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="page" id="contact">
+  <div class="box">
+    <div class="avatar">👨‍💻</div>
+    <h2 style="margin:0">DEETEAM</h2>
+    <p>كل شي عن البرمجة</p>
+    <div id="cbtn"></div>
+  </div>
+</section>
+
+<section class="page" id="suggest">
+  <h2>اقتراح</h2>
+  <div class="box">
+    <p>اقترح تطبيق أو مود أو موقع حسب طلبك.</p>
+    <div id="sbtn"></div>
+  </div>
+</section>
+
+<nav class="nav"><div>
+  <button data-p="home" class="on">الرئيسية</button>
+  <button data-p="projects">المشاريع</button>
+  <button data-p="suggest">اقتراح</button>
+  <button data-p="contact">اتصل بنا</button>
+</div></nav>
+
+<div class="overlay" id="loginM" onclick="if(event.target===this)closeModals()"><div class="modal">
+  <h3>🔒</h3>
+  <input id="un" type="email" placeholder="الإيميل" dir="ltr" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')$('pw').focus()">
+  <input id="pw" type="password" placeholder="كلمة السر" dir="ltr" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')login()">
+  <label style="color:var(--muted);display:block;margin-bottom:12px"><input type="checkbox" onchange="$('pw').type=this.checked?'text':'password'" style="margin:0 0 0 6px">إظهار الكلمة</label>
+  <div class="row"><button onclick="login()">دخول</button><button class="ghost" onclick="closeModals()">إلغاء</button></div>
+</div></div>
+<div class="overlay" id="quizM" onclick="if(event.target===this)closeModals()"><div class="modal">
+  <h3>🧩 اختبار الدخول</h3>
+  <div id="qn"></div>
+  <p id="qt" style="margin-bottom:14px;line-height:1.7"></p>
+  <div id="qo"></div>
+</div></div>
+<div class="overlay" id="addM" onclick="if(event.target===this)closeModals()"><div class="modal">
+  <h3>إضافة مشروع جديد</h3>
+  <input id="t" placeholder="اسم المشروع">
+  <textarea id="d" rows="3" placeholder="وصف المشروع"></textarea>
+  <input id="tg" placeholder="الوسوم مفصولة بفاصلة، مثل: لعبة, موقع ويب">
+  <input id="pr" placeholder="السعر، مثل: 10$ (اتركه فارغ إذا الملف مجاني)">
+  <input id="l" placeholder="رابط صفحة التحميل (للملف المجاني فقط)">
+  <input id="f" type="file" accept="image/*" onchange="pickImg(this)">
+  <img id="prev" alt="">
+  <div class="row"><button onclick="addProject()">حفظ</button><button class="ghost" onclick="closeModals()">إلغاء</button></div>
+</div></div>
+<div class="overlay" id="delM" onclick="if(event.target===this)closeModals()"><div class="modal">
+  <h3>حذف المشروع؟</h3>
+  <div class="row"><button class="del" onclick="confirmDel()">نعم، احذف</button><button class="ghost" onclick="closeModals()">إلغاء</button></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+  // إعدادات Firebase
+  const firebaseConfig = { apiKey:"AIzaSyDiZ_YjA2pNLdcraZ88CWkEWidet2izeYA", authDomain:"deeteam-d90cc.firebaseapp.com", projectId:"deeteam-d90cc", appId:"1:556592578095:web:6332c3e7e3d9f8e8ac10da" };
+
+  // غيّر اسم المستخدم وكلمة السر هنا
+  const DISCORD = "https://discord.gg/a67AAKGdT3";
+  let fails=0, lockUntil=0, isAdmin=false, pending=-1, filter="الكل", img="", projects=[];
+  const $ = id => document.getElementById(id);
+  let fb=null;
+  const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : "";
+  const isPaid = v => { v=String(v||"").trim(); return v!=="" && !/^(0+|مجاني|free)$/i.test(v); };
+  const live = !!safeUrl(DISCORD);
+  const dcBtn = t => `<a class="btn dc" href="${esc(DISCORD)}" target="_blank" rel="noopener">${t}</a>`;
+  function mainBtn(p){
+    if(!live) return '<span class="btn ghost soon">محجوز</span>';
+    const dl=safeUrl(p.link);
+    if(isPaid(p.price)) return dcBtn("شراء بـ "+esc(p.price)+" عبر ديسكورد");
+    if(dl) return `<a class="btn lk" href="${esc(dl)}" target="_blank" rel="noopener">تحميل مجاني</a>`;
+    return dcBtn("تواصل عبر ديسكورد");
+  }
+  function toast(m){ const e=$("toast"); e.textContent=m; e.classList.add("show"); setTimeout(()=>e.classList.remove("show"),2200); }
+
+  function go(p){
+    document.querySelectorAll(".page").forEach(s=>s.classList.toggle("show",s.id===p));
+    document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+    scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.p));
+
+  function render(){
+    const tg=[...new Set(projects.flatMap(p=>p.tags||[]))];
+    if(filter!=="الكل" && !tg.includes(filter)) filter="الكل";
+    $("chips").innerHTML=["الكل",...tg].map(t=>`<button class="chip${t===filter?" on":""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+    const list=projects.map((p,i)=>({...p,i})).filter(p=>filter==="الكل"||(p.tags||[]).includes(filter));
+    $("grid").innerHTML=list.length?list.map((p,n)=>`
+      <article class="card" id="c${p.i}" style="animation-delay:${n*80}ms">
+        <div class="im">${(p.img||"").startsWith("data:image/")?`<img src="${p.img}" alt="">`:`<span>${esc((p.title||"?")[0])}</span>`}</div>
+        <div class="bd">
+          <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+          <div class="tags">${(p.tags||[]).map(t=>`<i>${esc(t)}</i>`).join("")}</div>
+          ${isPaid(p.price)?'<small style="display:block;margin:8px 0;color:var(--muted)">ترخيص لمشتري واحد، ممنوع المشاركة</small>':""}
+          <div class="acts">
+            ${mainBtn(p)}
+            ${isAdmin?`<button class="del" data-del="${p.i}">حذف</button>`:""}
+          </div>
+        </div>
+      </article>`).join(""):'<div class="empty">لا توجد مشاريع بعد</div>';
+  }
+  $("chips").onclick=e=>{ const b=e.target.closest("[data-t]"); if(b){ filter=b.dataset.t; render(); } };
+  $("grid").onclick=e=>{ const b=e.target.closest("[data-del]"); if(b){ pending=+b.dataset.del; openModal("delM"); } };
+
+  function openModal(id){ closeModals(); $(id).classList.add("show"); }
+  function closeModals(){ document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("show")); }
+  function setAdminUI(){ $("adm").style.display=isAdmin?"flex":"none"; }
+  async function login(){
+    if(!fb) return toast("Firebase غير مربوط");
+    try{
+      await fb.signInWithEmailAndPassword(fb.auth,$("un").value.trim(),$("pw").value);
+      isAdmin=true; $("un").value=""; $("pw").value=""; closeModals(); setAdminUI(); render(); go("projects"); toast("hello admin");
+    }catch(e){ $("pw").value=""; toast("بيانات غلط"); }
+  }
+  async function logout(){ if(fb) await fb.signOut(fb.auth); isAdmin=false; setAdminUI(); render(); }
+
+  function pickImg(inp){
+    const f=inp.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{ const im=new Image(); im.onload=()=>{
+      const w=Math.min(640,im.width), h=im.height*w/im.width, c=document.createElement("canvas");
+      c.width=w; c.height=h; c.getContext("2d").drawImage(im,0,0,w,h);
+      img=c.toDataURL("image/jpeg",.72); $("prev").src=img; $("prev").style.display="block";
+    }; im.src=r.result; };
+    r.readAsDataURL(f);
+  }
+  async function addProject(){
+    const title=$("t").value.trim(); if(!title) return toast("اكتب اسم المشروع");
+    const tags=$("tg").value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+    const price=$("pr").value.trim(), paid=isPaid(price), link=$("l").value.trim();
+    try{ await fb.addDoc(fb.col,{title, desc:$("d").value.trim(), link:paid?"":link, price:paid?price:"", tags, img, at:Date.now()}); }
+    catch(e){ return toast("فشل الحفظ"); }
+    ["t","d","tg","l","pr","f"].forEach(i=>$(i).value=""); img=""; $("prev").style.display="none";
+    closeModals(); render(); toast(paid&&link?"تمت الإضافة، بدون رابط لأن الملف مدفوع":"تمت الإضافة");
+  }
+  function confirmDel(){
+    closeModals(); const c=$("c"+pending); if(c) c.classList.add("out");
+    const p=projects[pending];
+    setTimeout(async()=>{ try{ await fb.deleteDoc(fb.doc(fb.db,"projects",p.id)); toast("تم الحذف"); }catch(e){ render(); toast("فشل الحذف"); } },380);
+  }
+
+  (function(){ const text="نحن فريق للتطوير بالذكاء الاصطناعي"; let i=0;
+    const t=setInterval(()=>{ $("typed").textContent=text.slice(0,++i); if(i>=text.length) clearInterval(t); },65); })();
+  // ===== مداخل الدخول السرية (غيّر القيم تحت) =====
+  const SECRET_HASH = "#dee-x9k2-vault";   // الطريقة 1: افتح الموقع بهذا الرابط: صفحتك.html#dee-x9k2-vault
+  const HOLD_MS = 3000;                    // الطريقة 2: ضغطة طويلة على الصورة الرمزية 💻 في الرئيسية
+  const KEY_COMBO = "dee17";               // الطريقة 3: اكتب هذه الحروف بالكيبورد وأنت بالرئيسية
+  // ===== اختبار الدخول: الإجابة الصحيحة فعلياً = فشل، والإجابة الخاطئة = نجاح =====
+  // كل سؤال: [السؤال، الإجابة الصحيحة (تُسقطك)، ثلاث إجابات خاطئة (تمرّك)]
+  const QS = [
+    ["ما عاصمة السعودية؟","الرياض","جدة","الدمام","مكة"],
+    ["كم عدد أيام الأسبوع؟","7","5","6","8"],
+    ["ناتج 2 + 2؟","4","3","5","22"],
+    ["ما لون السماء في النهار الصافي؟","أزرق","أخضر","أحمر","أسود"],
+    ["ما أكبر كوكب في المجموعة الشمسية؟","المشتري","الأرض","المريخ","عطارد"],
+    ["كم عدد أضلاع المثلث؟","3","4","5","6"],
+    ["على أي حرارة يتجمد الماء؟","0 درجة مئوية","50 درجة مئوية","100 درجة مئوية","25 درجة مئوية"],
+    ["أي لغة تُستخدم لتنسيق صفحات الويب؟","CSS","Python","SQL","Excel"]
+  ];
+  let qs=[], qi=0;
+  function startQuiz(){ qs=[...QS].sort(()=>Math.random()-.5).slice(0,5); qi=0; showQ(); openModal("quizM"); }
+  function showQ(){
+    const [q,truth,...wrong]=qs[qi];
+    $("qn").textContent=(qi+1)+" / "+qs.length;
+    $("qt").textContent=q;
+    $("qo").innerHTML=[truth,...wrong].sort(()=>Math.random()-.5).map(o=>`<button class="opt" data-truth="${o===truth?1:0}">${esc(o)}</button>`).join("");
+  }
+  $("qo").onclick=e=>{
+    const b=e.target.closest(".opt"); if(!b) return;
+    if(b.dataset.truth==="1"){ lockUntil=Date.now()+30000; closeModals(); return toast("حاول بعد شوي"); }
+    if(++qi>=qs.length){ openModal("loginM"); setTimeout(()=>$("un").focus(),120); } else showQ();
+  };
+  const openLogin = () => {
+    if(isAdmin) return;
+    if(Date.now()<lockUntil) return toast("حاول بعد شوي");
+    startQuiz();
+  };
+
+  // 1) الرابط السري: يفتح النافذة ثم يمسح الجزء السري من العنوان حتى ما يبقى بالسجل
+  function checkHash(){
+    if(location.hash===SECRET_HASH){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} openLogin(); }
+  }
+  checkHash(); addEventListener("hashchange",checkHash);
+
+  // 2) ضغطة طويلة على الأفاتار في الصفحة الرئيسية
+  (function(){
+    const av=document.querySelector("#home .avatar"); let t;
+    const start=()=>{ t=setTimeout(openLogin,HOLD_MS); }, stop=()=>clearTimeout(t);
+    ["touchstart","mousedown"].forEach(e=>av.addEventListener(e,start,{passive:true}));
+    ["touchend","touchcancel","mouseup","mouseleave"].forEach(e=>av.addEventListener(e,stop));
+    av.addEventListener("contextmenu",e=>e.preventDefault());
+  })();
+
+  // 3) تسلسل حروف سري بالكيبورد (ما يشتغل وأنت تكتب داخل حقل)
+  (function(){
+    let buf="";
+    document.addEventListener("keydown",e=>{
+      if(/INPUT|TEXTAREA/.test((e.target.tagName||""))||e.key.length!==1) return;
+      buf=(buf+e.key.toLowerCase()).slice(-KEY_COMBO.length);
+      if(buf===KEY_COMBO){ buf=""; openLogin(); }
+    });
+  })();
+
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModals(); });
+  // أزرار التواصل والاقتراح: «قريباً» لحد ما تضيف رابط ديسكورد
+  $("cbtn").innerHTML = live ? dcBtn("تواصل عبر ديسكورد") : '<span class="btn ghost soon">قريباً</span>';
+  $("sbtn").innerHTML = live ? dcBtn("اقترح عبر ديسكورد") : '<span class="btn ghost soon">قريباً</span>';
+  render();
+  (async()=>{
+    if(!firebaseConfig.apiKey) return toast("الصق إعدادات Firebase أولاً");
+    try{
+      const base="https://www.gstatic.com/firebasejs/13.5.0/firebase-";
+      const [a,au,f]=await Promise.all(["app","auth","firestore"].map(n=>import(base+n+".js")));
+      const app=a.initializeApp(firebaseConfig), db=f.getFirestore(app);
+      fb={...au,...f,db,auth:au.getAuth(app),col:f.collection(db,"projects")};
+      f.onSnapshot(f.query(fb.col,f.orderBy("at")),q=>{ projects=q.docs.map(d=>({...d.data(),id:d.id})); render(); },()=>toast("تعذر تحميل المشاريع"));
+      au.onAuthStateChanged(fb.auth,u=>{ isAdmin=!!u; setAdminUI(); render(); });
+    }catch(e){ toast("تعذر الاتصال بـ Firebase"); }
+  })();
+</script>
+</body>
+</html>
